@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.menu">寿司郎 Sushiro</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="menu">
+<main class="container">
+  <!-- 季节限定横幅 -->
+  <section class="season-banner" aria-labelledby="banner-title">
+    <div>
+      <span class="chip" style="background:#fff;color:var(--nori);margin-bottom:8px" data-i18n="tag.seasonal"></span>
+      <h1 id="banner-title" data-i18n="menu.bannerTitle"></h1>
+      <p data-i18n="menu.bannerSub"></p>
+    </div>
+    <div class="season-icons" id="season-icons"></div>
+  </section>
+
+  <h2 class="section-title" style="margin-top:26px" data-i18n="menu.title"></h2>
+  <p class="section-sub" data-i18n="menu.sub"></p>
+  <div class="filter-bar" id="filter-bar" role="group" data-i18n-attr="aria-label:menu.filterAria"></div>
+  <!-- 按盘子颜色 / 价位分组（由 main.js 根据 data.js 生成） -->
+  <div id="menu-groups"></div>
+</main>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

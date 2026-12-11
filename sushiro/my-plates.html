@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.plates">寿司郎 Sushiro</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="plates">
+<main class="container">
+  <h1 class="section-title" style="margin-top:20px" data-i18n="plates.title"></h1>
+  <p class="section-sub" data-i18n="plates.sub"></p>
+
+  <!-- 战绩 -->
+  <div class="stats-grid">
+    <div class="card big-stat"><b id="stat-points">0</b><small data-i18n="plates.statPoints"></small></div>
+    <div class="card big-stat"><b id="stat-today">0</b><small data-i18n="plates.statToday"></small></div>
+    <div class="card big-stat"><b id="stat-plates">0</b><small data-i18n="plates.statTotal"></small></div>
+    <div class="card big-stat"><b id="stat-rewards">0</b><small data-i18n="plates.statRewards"></small></div>
+  </div>
+
+  <section class="section" aria-labelledby="best-title">
+    <h2 class="section-title" id="best-title" data-i18n="plates.bestTitle"></h2>
+    <div class="stats-grid">
+      <div class="card big-stat"><b id="best-catch">0</b><small data-i18n="game.catchShort"></small></div>
+      <div class="card big-stat"><b id="best-kitchen">0</b><small data-i18n="game.kitchenShort"></small></div>
+      <div class="card big-stat"><b id="best-checkout">0</b><small data-i18n="game.checkoutShort"></small></div>
+    </div>
+  </section>
+
+  <!-- 积分抽奖 -->
+  <section class="section" id="lottery" aria-labelledby="lottery-title">
+    <h2 class="section-title" id="lottery-title" data-i18n="lottery.title"></h2>
+    <p class="section-sub" data-i18n="lottery.sub"></p>
+    <div class="card lottery">
+      <div class="lottery-window"><div class="lottery-card" id="lottery-card" aria-live="polite"></div></div>
+      <div>
+        <p data-i18n="lottery.poolNote"></p>
+        <p class="btn-row" id="odds"></p>
+        <div class="btn-row"><button type="button" class="btn btn-lg btn-yellow" id="draw-btn" data-i18n="lottery.draw"></button></div>
+        <p class="section-sub" style="margin-top:10px" id="draw-hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wall-title">
+    <h2 class="section-title" id="wall-title" data-i18n="plates.wallTitle"></h2>
+    <div class="reward-grid" id="reward-grid"></div>
+  </section>
+
+  <!-- 战绩海报 -->
+  <section class="section" aria-labelledby="poster-title">
+    <h2 class="section-title" id="poster-title" data-i18n="poster.sectionTitle"></h2>
+    <p class="section-sub" data-i18n="poster.sectionSub"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-lg" id="poster-btn" data-i18n="poster.generate"></button>
+      <button type="button" class="btn btn-sm btn-ghost" id="reset-btn" data-i18n="plates.reset"></button>
+    </div>
+  </section>
+</main>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reward.js"></script>
+</body>
+</html>

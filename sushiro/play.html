@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.play">寿司郎 Sushiro</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="play">
+<main class="container">
+  <h1 class="section-title" style="margin-top:20px" data-i18n="play.title"></h1>
+  <p class="section-sub" data-i18n="play.sub"></p>
+
+  <!-- 三个游戏 Tab（图标与文字由 main.js 渲染） -->
+  <div class="tabs" role="tablist" data-i18n-attr="aria-label:play.tabsAria">
+    <button class="tab" type="button" role="tab" aria-controls="game-panel" data-game="catch" data-key="game.catchShort" data-icon="salmon"></button>
+    <button class="tab" type="button" role="tab" aria-controls="game-panel" data-game="kitchen" data-key="game.kitchenShort" data-icon="gunkan"></button>
+    <button class="tab" type="button" role="tab" aria-controls="game-panel" data-game="checkout" data-key="game.checkoutShort" data-icon="tamago"></button>
+  </div>
+
+  <section id="game-panel" role="tabpanel" data-i18n-attr="aria-label:play.panelAria">
+    <div class="game-layout" id="game-layout">
+      <div>
+        <div class="hud">
+          <div class="asset asset-mascot hud-mascot" data-asset="mascot" id="hud-mascot"></div>
+          <div id="hud-stats" style="display:contents"></div>
+        </div>
+        <div class="stage" id="stage" tabindex="0" data-i18n-attr="aria-label:game.stageAria">
+          <canvas id="game-canvas"></canvas>
+          <div class="stage-overlay" id="stage-overlay">
+            <h2 id="ov-title"></h2>
+            <p id="ov-desc"></p>
+            <div class="btn-row" style="justify-content:center">
+              <button type="button" class="btn btn-lg" id="btn-start"></button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:14px">
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-pause"></button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-restart" data-i18n="game.restart"></button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-help" data-i18n="game.help"></button>
+        </div>
+        <p class="keys-hint" id="keys-hint"></p>
+      </div>
+      <!-- 叠盘子结账：当前账单 -->
+      <aside class="card bill-panel" id="bill-panel" hidden aria-live="polite">
+        <h3 data-i18n="checkout.billTitle"></h3>
+        <ul class="bill-list" id="bill-list"></ul>
+        <div class="bill-total"><span data-i18n="checkout.billTotal"></span><span id="bill-total"></span></div>
+      </aside>
+    </div>
+  </section>
+</main>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/game-catch.js"></script>
+  <script src="js/game-kitchen.js"></script>
+  <script src="js/game-checkout.js"></script>
+</body>
+</html>

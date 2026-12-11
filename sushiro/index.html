@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.home">寿司郎 Sushiro</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<!--
+  首页结构参考餐饮品牌官网常见布局：
+  主视觉 → 快捷服务 → 推荐活动 → 回转传送带 → 菜单入口 → 门店与取号 → 店内体验 → 资讯 → 会员积分/小游戏
+  所有活动、资讯、门店均为演示数据（js/data.js），文案在 js/i18n.js。
+-->
+<main>
+  <!-- 1. 主视觉 -->
+  <section class="kv" aria-labelledby="kv-title">
+    <div class="container kv-inner">
+      <div class="kv-copy">
+        <span class="kv-badge" data-i18n="home.kvBadge"></span>
+        <h1 id="kv-title" data-i18n="home.kvTitle"></h1>
+        <p data-i18n="home.kvSub"></p>
+        <div class="btn-row">
+          <a class="btn btn-lg btn-yellow" href="menu.html" data-i18n="home.kvMenu"></a>
+          <a class="btn btn-lg btn-ghost" href="#stores" data-i18n="home.kvQueue"></a>
+        </div>
+      </div>
+      <div class="kv-art">
+        <div class="kv-mascot bouncy"><div class="asset asset-mascot" data-asset="mascot"></div></div>
+        <div class="kv-sushi" id="kv-sushi" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 快捷服务 -->
+  <nav class="container quick" data-i18n-attr="aria-label:home.quickAria" id="quick"></nav>
+
+  <!-- 3. 推荐活动（横向滑动） -->
+  <section class="section container" aria-labelledby="rec-title">
+    <div class="section-head">
+      <h2 class="section-title" id="rec-title" data-i18n="home.recTitle"></h2>
+      <div class="carousel-ctrl">
+        <button type="button" class="round-btn" id="rec-prev" data-i18n-attr="aria-label:home.prev">‹</button>
+        <button type="button" class="round-btn" id="rec-next" data-i18n-attr="aria-label:home.next">›</button>
+      </div>
+    </div>
+    <div class="carousel" id="rec-list" tabindex="0" data-i18n-attr="aria-label:home.recTitle"></div>
+  </section>
+
+  <!-- 4. 回转传送带（全站视觉主线） -->
+  <section class="conveyor-wrap" aria-labelledby="conv-title">
+    <div class="container conveyor-title">
+      <span id="conv-title" data-i18n="home.conveyorTitle"></span>
+      <small data-i18n="home.conveyorHint"></small>
+    </div>
+    <div class="conveyor"><div class="conveyor-track" id="conveyor-track"></div></div>
+  </section>
+
+  <div class="container">
+    <!-- 5. 菜单入口 -->
+    <section class="section" aria-labelledby="menu-title">
+      <h2 class="section-title" id="menu-title" data-i18n="home.menuTitle"></h2>
+      <div class="menu-links">
+        <a class="card menu-link bouncy" href="menu.html">
+          <span class="ml-art" id="ml-season"></span>
+          <span><b data-i18n="home.menuSeason"></b><small data-i18n="home.menuSeasonSub"></small></span>
+        </a>
+        <a class="card menu-link bouncy" href="menu.html">
+          <span class="ml-art price-row" id="price-row"></span>
+          <span><b data-i18n="home.menuPlates"></b><small data-i18n="home.menuPlatesSub"></small></span>
+        </a>
+        <button type="button" class="card menu-link bouncy" id="soldout-btn">
+          <span class="ml-art" id="ml-soldout"></span>
+          <span><b data-i18n="home.menuSoldout"></b><small data-i18n="home.menuSoldoutSub"></small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. 门店与远程取号 -->
+    <section class="section" id="stores" aria-labelledby="stores-title">
+      <h2 class="section-title" id="stores-title" data-i18n="home.storesTitle"></h2>
+      <p class="section-sub" data-i18n="home.storesSub"></p>
+      <label class="search">
+        <span class="visually-hidden" data-i18n="home.storeSearch"></span>
+        <input type="search" id="store-search" data-i18n-attr="placeholder:home.storeSearch">
+      </label>
+      <ul class="store-list" id="store-list"></ul>
+    </section>
+
+    <!-- 7. 店内体验 -->
+    <section class="section" aria-labelledby="feat-title">
+      <h2 class="section-title" id="feat-title" data-i18n="home.featuresTitle"></h2>
+      <div class="feature-grid" id="features"></div>
+    </section>
+
+    <!-- 8. 资讯 -->
+    <section class="section" aria-labelledby="news-title">
+      <h2 class="section-title" id="news-title" data-i18n="home.newsTitle"></h2>
+      <ul class="news-list" id="news-list"></ul>
+    </section>
+
+    <!-- 9. 会员积分 / 小游戏 -->
+    <section class="app-promo" aria-labelledby="app-title">
+      <div>
+        <h2 id="app-title" data-i18n="home.appTitle"></h2>
+        <p data-i18n="home.appSub"></p>
+        <div class="btn-row">
+          <a class="btn btn-yellow" href="play.html" data-i18n="home.appPlay"></a>
+          <a class="btn btn-ghost" href="my-plates.html" data-i18n="home.appPlates"></a>
+        </div>
+      </div>
+      <div class="app-art" id="app-art" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
